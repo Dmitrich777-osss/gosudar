@@ -334,12 +334,12 @@ function check(){
  if(!mine().length){return end("Вы потеряли все города.")}
  if(mine().length==Object.keys(CITIES).length){winLevel();return end("Карта «"+LVL().name+"» пройдена под вашей рукой. Достойно Государя!")}}
 function end(t){S.over=true;modal(`<b>${t}</b><br><button onclick="$('modal').style.display='none';init()">Играть снова</button>`+(S.hate<10&&mine().length?(LV+1<LEVELS.length?`<button onclick="setLevel(${LV+1})">Следующая карта →</button>`:""):"")+`<button onclick="levels()">Все карты</button>`);log(t)}
-function intro(){modal(`<b style="font-size:17px;color:#e8c872">Об авторе</b>
+function intro(){modal(`<div style="text-align:center;font:800 26px Georgia;color:#e8c872;letter-spacing:2px">ГОСУДАРЬ</div><div style="text-align:center;font-size:13px;margin-bottom:6px">по мотивам Никколо Макиавелли</div><b style="color:#e8c872">Об авторе</b>
 <p style="margin:8px 0"><b>Никколо Макиавелли</b> (1469–1527), флорентиец, — подлинный автор трактата «Государь» (<i>Il Principe</i>). Игра сделана «по мотивам» его книги; он не имеет к ней отношения.</p>
 <p style="margin:8px 0">Пятнадцать лет Макиавелли служил Флорентийской республике секретарём и дипломатом: ездил к королям и папам и видел, как правят на деле. В 1512 году к власти вернулись Медичи, его отстранили, а в 1513-м арестовали по подозрению в заговоре и пытали. Выйдя на свободу, он жил в изгнании в деревне под Флоренцией.</p>
 <p style="margin:8px 0">Там, по вечерам, в 1513 году он и написал «Государя» — для Лоренцо Медичи, в надежде вернуться на службу. Вернуться не удалось, а книга, изданная уже после его смерти, пережила пять веков. Она учит смотреть на власть трезво: как она есть, а не как «должна быть».</p>
 <small>Цитаты в игре даны вольным пересказом.</small>
-<button onclick="help()">К игре</button>`)}
+<button class="primary" style="background:#b4892a;font-size:18px;padding:12px" onclick="help()">▶ Играть</button>`)}
 function help(){modal(`<b>Как играть</b><ol style="padding-left:18px;margin:6px 0">
 <li>Вы — золотой замок. Цель: захватить все города карты.</li>
 <li>Тапните по своему городу, затем по соседнему чужому (красная рамка) — атака. Число на значке — воины.</li>
