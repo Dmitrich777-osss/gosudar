@@ -97,6 +97,24 @@ const LEVELS=[
   bar:{n:"Бари",x:730,y:660,o:"Арагон",t:6},reg:{n:"Реджо",x:260,y:690,o:null,t:2}},
  edges:[["tur","mil"],["tur","gen"],["mil","gen"],["mil","bol"],["mil","ven"],["ven","bol"],["ven","rav"],["bol","rav"],["bol","flo"],["gen","flo"],["bol","urb"],["rav","urb"],["flo","urb"],["flo","sie"],["urb","rom"],["sie","rom"],["urb","aqu"],["rom","aqu"],["rom","nap"],["aqu","nap"],["nap","bar"],["aqu","bar"],["sie","reg"],["reg","nap"]]}
 ];
+LEVELS.push(
+{name:"Неаполитанское королевство",desc:"9 городов юга, соперники Арагон и Папа. Средний.",h:540,gold:180,truce:6,aiT:8,aiP:.25,tip:"Салерно прикрыто морем: берите Потенцу и Авеллино.",
+ cities:{cap:{n:"Капуа",x:300,y:80,o:null,t:2},nap:{n:"Неаполь",x:250,y:260,o:"Арагон",t:7},sal:{n:"Салерно",x:180,y:450,o:"me",t:10},
+  ben:{n:"Беневенто",x:500,y:150,o:null,t:2},ave:{n:"Авеллино",x:480,y:330,o:null,t:2},fog:{n:"Фоджа",x:680,y:90,o:"Папа",t:6},
+  bar:{n:"Бари",x:700,y:300,o:"Арагон",t:7},tar:{n:"Таранто",x:650,y:480,o:null,t:2},pot:{n:"Потенца",x:430,y:480,o:null,t:2}},
+ edges:[["cap","nap"],["cap","ben"],["nap","sal"],["nap","ave"],["ben","ave"],["ben","fog"],["fog","bar"],["ave","bar"],["ave","pot"],["sal","pot"],["pot","tar"],["bar","tar"],["ave","sal"],["ben","nap"]]},
+{name:"Сицилия",desc:"7 городов острова, соперники Арагон и Папа. Средний.",h:540,gold:170,truce:5,aiT:8,aiP:.3,tip:"Остров тесный: враги быстро достанут вас, укрепите Палермо.",
+ cities:{pal:{n:"Палермо",x:200,y:180,o:"me",t:10},mes:{n:"Мессина",x:650,y:100,o:"Арагон",t:7},cat:{n:"Катания",x:610,y:300,o:"Папа",t:7},
+  sir:{n:"Сиракузы",x:520,y:470,o:null,t:2},agr:{n:"Агридженто",x:280,y:440,o:null,t:2},tra:{n:"Трапани",x:90,y:340,o:null,t:2},enn:{n:"Энна",x:420,y:250,o:null,t:2}},
+ edges:[["pal","enn"],["pal","tra"],["pal","agr"],["tra","agr"],["agr","enn"],["agr","sir"],["enn","mes"],["enn","cat"],["mes","cat"],["cat","sir"],["enn","sir"],["pal","mes"]]}
+);
+// Империя: вся Италия + Сицилия, самые сильные соперники
+(function(){const b=LEVELS[4],c={};for(const k in b.cities)c[k]={...b.cities[k]};
+ c.mil.t=10;c.ven.t=11;c.rom.t=11;c.nap.t=11;c.bar.t=8;
+ c.pal={n:"Палермо",x:270,y:850,o:"Арагон",t:7};c.cat={n:"Катания",x:560,y:860,o:null,t:3};
+ for(const k in c)if(!c[k].o&&k!="cat")c[k].t=3;
+ LEVELS.push({name:"Империя",desc:"16 городов, 4 сильных соперника. Самый трудный.",h:960,gold:140,truce:3,aiT:6,aiP:.55,aiG:1,tip:"Мир держится 3 хода. Берите слабых, копите армию и золото.",
+  cities:c,edges:b.edges.concat([["reg","pal"],["nap","cat"],["pal","cat"],["reg","cat"]])})})();
 const LVL=()=>LEVELS[LV];
 let DONE=[];try{DONE=JSON.parse(localStorage.getItem("gosudar_done")||"[]")}catch(e){}
 function levels(){modal(`<b>Выберите карту</b>`+LEVELS.map((l,i)=>`<button onclick="setLevel(${i})">${DONE.includes(i)?"✓ ":""}${i+1}. ${l.name}<br><small>${l.desc}</small></button>`).join("")+`<button onclick="$('modal').style.display='none'" style="background:#443726">Закрыть</button>`)}
