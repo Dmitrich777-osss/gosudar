@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#1d1812;color:#eadfc8;font:15px Georgia,serif}
 #app{max-width:1100px;margin:auto;padding:10px;display:grid;grid-template-columns:1fr 280px;gap:10px}
-@media(max-width:800px){#app{grid-template-columns:1fr}}
+@media(max-width:800px){#app{grid-template-columns:1fr}#map{margin-bottom:14px!important}}
 h1{grid-column:1/-1;margin:0;font-size:22px;color:#e8c872}
 #map{background:#c9b583;border:3px solid #6b4f2a;border-radius:6px;width:100%;touch-action:manipulation;transform:perspective(1100px) rotateX(16deg);transform-origin:50% 80%;box-shadow:0 28px 30px #0009;margin-bottom:-30px}
 .edge{stroke:#7a6338;stroke-width:3;stroke-dasharray:6 5}
@@ -184,7 +184,7 @@ function attack(from,to){
  const send=a.t-2,def=Math.round(d.t*0.9+Math.random()*2),att=Math.round(send*(1.2+S.fear/20)+Math.random()*2);
  a.t=2;
  if(att>def){
-  d.t=Math.max(1,att-def);const prev=d.o;d.o="me";
+  d.t=Math.max(1,Math.min(send,att-def));const prev=d.o;d.o="me";
   log(`${CITIES[to].n} взят!`);
   S.sel=to;draw();
   conquered(to,prev)}
